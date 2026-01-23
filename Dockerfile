@@ -7,4 +7,4 @@ RUN pip install --no-cache-dir -r requirments.txt
 
 COPY . .
 
-CMD ["python"."pthon.py"]
+CMD ["python","pthon.py"]
