@@ -1,24 +1,26 @@
-name: pthon
+name: python-app
+
 on: 
   push:
-     branchs: [main] 
+    branches: [main] 
   pull_request: 
-     branches: [main]
+    branches: [main]
 
 jobs:
- build-and-run:
-   runs-on: ubuntu-latest
+  build-and-run:
+    runs-on: ubuntu-latest
 
-   steps:
-   -  name: Checkout code
-      uses: actions/checkout@v4
-   
-  -  name: Build Docker image
-     run: |
-         docker build -t pthon
-  -  name: Run pthon in Docker
-     run: |
-     docker run -rm pthon
-  
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t python-app .  # Added missing "." context
+
+      - name: Run Python in Docker
+        if: always()  # Executes even if build fails
+        run: |
+          docker run --rm python-app  # Added double hyphen for --rm
          
      
