@@ -1,10 +1,10 @@
 FROM python:3.13-slim
 
-WORKDIR ..
+WORKDIR . .
 
 COPY requirments.txt .
 RUN pip install --no-cache-dir -r requirments.txt
 
 COPY . .
 
-CMD ["python","pthon.py"]
+CMD ["python3","pthon.py"]
