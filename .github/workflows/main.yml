@@ -6,7 +6,7 @@ on:
      branches: [main]
 
 jobs:
- build-and-run-pthon:
+ build-and-run:
    runs-on: ubuntu-latest
 
    steps:
@@ -14,13 +14,11 @@ jobs:
       uses: actions/checkout
    
   -  name: Build Docker image
-     id: docker_build
      run: |
          docker build -t pthon
   -  name: Run pthon in Docker
      run: |
      docker run -rm pthon
-      if: always()
   
          
      
