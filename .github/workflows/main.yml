@@ -5,7 +5,7 @@ on:
   pull_request: 
      branches: [main]
 
-job:
+jobs:
  build-and-run-pthon:
    runs-on: ubuntu-latest
 
