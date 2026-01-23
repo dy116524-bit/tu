@@ -21,6 +21,6 @@ jobs:
       - name: Run Python in Docker
         if: always()  # Executes even if build fails
         run: |
-          docker run --rm python:3.12-slim .  # Added double hyphen for --rm
+          docker run --rm pthon # Added double hyphen for --rm
          
      
