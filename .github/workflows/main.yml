@@ -1,4 +1,4 @@
-name: python-app
+name: python:3.12-slim
 
 on: 
   push:
@@ -16,11 +16,11 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build -t python-app .  # Added missing "." context
+          docker build -t python:3.12-slim.  # Added missing "." context
 
       - name: Run Python in Docker
         if: always()  # Executes even if build fails
         run: |
-          docker run --rm python-app  # Added double hyphen for --rm
+          docker run --rm python:3.12-slim  # Added double hyphen for --rm
          
      
