@@ -1,0 +1,26 @@
+name: pthon
+on: 
+  push:
+     branchs: [main] 
+  pull_request: 
+     branches: [main]
+
+job:
+ build-and-run-pthon:
+   runs-on: ubuntu-latest
+
+   steps:
+   -  name: Checkout code
+      uses: actions/checkout
+   
+  -  name: Build Docker image
+     id: docker_build
+     run: |
+         docker build -t pthon
+  -  name: Run pthon in Docker
+     run: |
+     docker run -rm pthon
+      if: always()
+  
+         
+     
